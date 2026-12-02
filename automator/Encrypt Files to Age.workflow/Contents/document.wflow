@@ -195,7 +195,6 @@ set -euo pipefail
 
 # Automator's PATH excludes Homebrew, which age needs to find age-plugin-batchpass.
 export PATH="/opt/homebrew/bin:$PATH"
-age_bin="/opt/homebrew/bin/age"
 
 fail() {
     /usr/bin/osascript -e "display dialog \"${1//\"/\\\"}\" buttons {\"OK\"} default button \"OK\" with icon stop" &gt;/dev/null 2&gt;&amp;1 || true
@@ -204,7 +203,7 @@ fail() {
 }
 trap 'fail "Encryption failed. Your original files were not changed."' ERR
 
-[[ -x "$age_bin" ]] || fail "age is not installed. Install it with: brew install age"
+command -v age &gt;/dev/null || fail "age is not installed. Install it with: brew install age"
 
 IFS= read -r password || password=""
 
@@ -231,11 +230,11 @@ now="$(date +"%Y%m%d%H%M%S")"
 destdir="$(dirname "$firstpath")"
 out="$destdir/encrypted-$now.zip.age"
 
-AGE_PASSPHRASE_FD=3 "$age_bin" -e -j batchpass -o "$out" "$tmpdir/files.zip" 3&lt;&lt;&lt;"$password"
+AGE_PASSPHRASE_FD=3 age -e -j batchpass -o "$out" "$tmpdir/files.zip" 3&lt; &lt;(printf '%s' "$password")
 
 # Verify: decrypt the output back and confirm it is a valid zip before trusting
 # it. If not, delete it so a broken archive is never left behind.
-if AGE_PASSPHRASE_FD=3 "$age_bin" -d -j batchpass -o "$tmpdir/verify.zip" "$out" 3&lt;&lt;&lt;"$password" &gt;/dev/null 2&gt;&amp;1 \
+if AGE_PASSPHRASE_FD=3 age -d -j batchpass -o "$tmpdir/verify.zip" "$out" 3&lt; &lt;(printf '%s' "$password") &gt;/dev/null 2&gt;&amp;1 \
         &amp;&amp; /usr/bin/unzip -t -q "$tmpdir/verify.zip" &gt;/dev/null 2&gt;&amp;1; then
     :
 else

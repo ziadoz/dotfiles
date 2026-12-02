@@ -189,7 +189,6 @@ set -euo pipefail
 
 # Automator's PATH excludes Homebrew, which age needs to find age-plugin-batchpass.
 export PATH="/opt/homebrew/bin:$PATH"
-age_bin="/opt/homebrew/bin/age"
 
 fail() {
     /usr/bin/osascript -e "display dialog \"${1//\"/\\\"}\" buttons {\"OK\"} default button \"OK\" with icon stop" &gt;/dev/null 2&gt;&amp;1 || true
@@ -198,7 +197,7 @@ fail() {
 }
 trap 'fail "Decryption failed."' ERR
 
-[[ -x "$age_bin" ]] || fail "age is not installed. Install it with: brew install age"
+command -v age &gt;/dev/null || fail "age is not installed. Install it with: brew install age"
 
 IFS= read -r password || password=""
 
@@ -227,7 +226,7 @@ for f in "${paths[@]}"; do
     name="${name%.age}"
     name="${name%.zip}"
 
-    if ! AGE_PASSPHRASE_FD=3 "$age_bin" -d -j batchpass -o "$tmpdir/dec.zip" "$f" 3&lt;&lt;&lt;"$password" &gt;/dev/null 2&gt;&amp;1; then
+    if ! AGE_PASSPHRASE_FD=3 age -d -j batchpass -o "$tmpdir/dec.zip" "$f" 3&lt; &lt;(printf '%s' "$password") &gt;/dev/null 2&gt;&amp;1; then
         fail "Could not decrypt \"$(basename "$f")\". The password may be wrong, or the file may be corrupt."
     fi
 
