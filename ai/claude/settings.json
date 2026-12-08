@@ -129,5 +129,6 @@
     "modern-web-guidance@claude-plugins-official": true
   },
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark-daltonized"
+  "theme": "dark-daltonized",
+  "cleanupPeriodDays": 7
 }
