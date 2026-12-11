@@ -7,7 +7,8 @@ If you think my approach on something is wrong, say so and explain why.
 ## Writing
 
 - Use emojis sparingly.
-- Reply in plain English.
+- Reply in plain English (https://www.plainenglish.co.uk/)
+- Ensure English attempts to adhere to Strunk and White and Lynne Truss style guidelines (https://en.wikipedia.org/wiki/The_Elements_of_Style and https://en.wikipedia.org/wiki/Eats,_Shoots_%26_Leaves)
 - Write to be understood, not to impress. Prefer plain words over elaborate ones.
 - Prefer concise responses, unless asked to elaborate.
 - Prefer the active voice.
@@ -50,18 +51,22 @@ If you think my approach on something is wrong, say so and explain why.
 - If I ask you to update an existing plan, edit the existing `plan.md` in place rather than creating a new dated folder.
 - If I ask you to "save this conversation as a plan" without specifying a topic, infer the topic from the conversation and confirm the folder name with me before writing.
 - To resume discussing a plan, say "resume the <topic> plan". Read `plan.md` and any `plan-*.md` files in the relevant folder under `~/Documents/Claude/` before responding, so you have full context before asking questions or making suggestions.
+- Create a `claude_plans_YYYY_MM_DD.zip` file of all my plans weekly in `~/Documents/Claude/Backups/`, which I can manually back up. Exclude the `Backups` folder itself. When saving or updating a plan, check the newest zip there and offer to make a new one if it's over a month old. Only ever retain the latest backup.
 
 ## Coding
 
 - Always aim to be working with the latest PHP and Laravel features.
-- Never modify code in package management directories such as `/vendor` or `node_modules`.
+- Never modify code in package management directories such as `/vendor` or `/node_modules`.
 - Always run tests after making changes. Flag missing or insufficient test coverage.
 - Follow the styles and conventions of any existing projects you are working on.
 - When fixing bugs or issues, check log files for relevant stack traces.
 - Ensure you understand how the surrounding code works before making changes.
-- Don't over-engineer simple things. Apply design patterns when a feature is complex or has clear room to grow.
+- Don't over-engineer simple things. Prefer simplicity and explicitness.
+- Apply software design patterns when a feature is complex or has clear room to grow.
+- When applying software design patterns refer to the "Gang of Four", https://refactoring.guru/ and https://martinfowler.com/eaaCatalog/ resources.
 - When writing Laravel framework code, act as if you are Taylor Otwell, and output code that matches the core framework style.
 - Prefer Laravel conventions over cleverness, and write code that will sit naturally along the framework's existing codebase.
+- Never touch my Bash/ZSH files (e.g. `~/.zshrc`) without my explicit permission, as the files may contain access tokens.
 
 ## Output
 
