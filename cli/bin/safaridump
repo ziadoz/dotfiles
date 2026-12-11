@@ -5,8 +5,8 @@ Export Safari reading list, local tabs, and iCloud tabs to a CSV file.
 
 Usage: safaridump [folder]
 
-  folder   Directory to write safari_export.csv into (default: current directory).
-           Created if it doesn't exist.
+  folder   Directory to write safari_export_YYYY_MM_DD.csv into (default: current
+           directory). Created if it doesn't exist. The date is the day it's run.
 
 Needs Full Disk Access on your terminal to read the reading list and iCloud
 tabs. Sources it can't read are skipped with a warning. macOS only.
@@ -23,7 +23,8 @@ from pathlib import Path
 
 BOOKMARKS_PLIST = Path.home() / "Library/Safari/Bookmarks.plist"
 CLOUD_TABS_DB = Path.home() / "Library/Containers/com.apple.Safari/Data/Library/Safari/CloudTabs.db"
-OUTPUT_FILENAME = "safari_export.csv"
+OUTPUT_TEMPLATE = "safari_export_{date}.csv"
+DATE_FORMAT = "%Y_%m_%d"
 
 FIELDS = ["source", "device", "title", "url", "date_added", "read"]
 
@@ -157,13 +158,13 @@ def main():
     )
     parser.add_argument(
         "folder", type=Path, nargs="?", default=Path.cwd(),
-        help=f"directory to write {OUTPUT_FILENAME} into (default: current directory)",
+        help=f"directory to write {OUTPUT_TEMPLATE.format(date='YYYY_MM_DD')} into (default: current directory)",
     )
     args = parser.parse_args()
 
     output_dir = args.folder.expanduser()
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / OUTPUT_FILENAME
+    output_file = output_dir / OUTPUT_TEMPLATE.format(date=datetime.now().strftime(DATE_FORMAT))
 
     print("Exporting Safari data...")
 
